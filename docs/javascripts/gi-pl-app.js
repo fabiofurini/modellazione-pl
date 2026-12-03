@@ -619,9 +619,9 @@
       const Pd = DD().produzione, nT = Pd.mesi.length, giac = R.giacenza;
       const intest = (k = nT) => [tx(`i \\backslash t`), ...Pd.mesi.slice(0, k).map((m, t) => String(t + 1))];
       const righe = (A) => A.map((riga, i) => [String(i + 1), ...riga.map((x) => FR.z(x, 1))]);
-      return SOL.blocco(SOL.val(T("Costo ottimo", "Optimal cost"), `${FR.txt(R.costo)} €`, `(${T("di cui giacenza", "of which holding")} ${FR.txt(giac)} €)`), [
-        SOL.tab(T(`Produzione ${SOL.tilT("x", "it")} (unità)`, `Production ${SOL.tilT("x", "it")} (units)`), intest(), righe(R.x)),
-        SOL.tab(T(`Scorte ${SOL.tilT("s", "it")} (unità)`, `Inventory ${SOL.tilT("s", "it")} (units)`), intest(nT - 1), righe(R.s)),
+      return SOL.blocco(SOL.val(T("Costo ottimo", "Optimal cost"), FR.txt(R.costo), `(${T("di cui giacenza", "of which holding")} ${FR.txt(giac)})`), [
+        SOL.tab(T(`Produzione ${SOL.tilT("x", "it")}`, `Production ${SOL.tilT("x", "it")}`), intest(), righe(R.x)),
+        SOL.tab(T(`Scorte ${SOL.tilT("s", "it")}`, `Inventory ${SOL.tilT("s", "it")}`), intest(nT - 1), righe(R.s)),
       ], T("«—»: valore nullo.", "«—»: zero value."));
     },
     domanda: T("Porta la capacità al 114%: il mese 2 non è più saturo. Portala al 94%: il piano non esiste più.",
@@ -711,8 +711,8 @@
       if (R.stato !== "ottimo") return "";
       const V = DD().ev.veicoli, ore = evOre();
       const righe = ore.map((t) => [String(t), ...V.map((x, j) => (evColl(x, t) ? SOL.z(R.x[j][t - 1], 1) : "")), nt(R.tot[t - 1], 1)]);
-      return SOL.blocco(SOL.val(T("Costo ottimo", "Optimal cost"), euro(R.costo)), [
-        SOL.tab(T(`Potenza ${SOL.tilT("x", "vt")} (kW)`, `Power ${SOL.tilT("x", "vt")} (kW)`),
+      return SOL.blocco(SOL.val(T("Costo ottimo", "Optimal cost"), nt(R.costo, 2)), [
+        SOL.tab(T(`Potenza ${SOL.tilT("x", "vt")}`, `Power ${SOL.tilT("x", "vt")}`),
           [tx("t \\backslash v"), ...V.map((x, j) => String(j + 1)), T("prelievo", "draw")], righe),
       ], T("«—»: valore nullo; casella vuota: furgone non collegato.", "«—»: zero value; empty cell: van not plugged in."));
     },
@@ -815,11 +815,11 @@
       const coda = Math.round((1 - A) * k), soglia = costi.slice().sort((a, b) => b - a)[coda - 1];
       const rosso = (s, testo) => (costi[s] >= soglia - 1e-9 ? M.tinta(C.rosso, testo) : testo);
       const righe = R.d.map((d, s) => [String(s + 1), nt(d, 0), SOL.z(o[s], 1), SOL.z(u[s], 1), rosso(s, nt(costi[s], 1)), ...(r > 0 ? [SOL.z(xi[s], 1)] : [])]);
-      return SOL.blocco(SOL.val(T("Valore ottimo", "Optimal value"), euro(R.obiettivo),
+      return SOL.blocco(SOL.val(T("Valore ottimo", "Optimal value"), nt(R.obiettivo, 2),
         r > 0 ? T(`(\\(1 - r\\) volte il costo atteso più \\(r\\) volte il CVaR\\(_\\alpha\\))`, `(\\(1 - r\\) times the expected cost plus \\(r\\) times the CVaR\\(_\\alpha\\))`) : T("(costo atteso)", "(expected cost)")), [
-        SOL.tab(T("Ordine", "Order"), r > 0 ? [SOL.tilT("q"), `${SOL.tilT("\\eta")} (€)`] : [SOL.tilT("q")], [r > 0 ? [nt(q, 2), nt(eta, 2)] : [nt(q, 2)]]),
+        SOL.tab(T("Ordine", "Order"), r > 0 ? [SOL.tilT("q"), SOL.tilT("\\eta")] : [SOL.tilT("q")], [r > 0 ? [nt(q, 2), nt(eta, 2)] : [nt(q, 2)]]),
         SOL.tab(T(`Scenari: in rosso i ${coda} più costosi`, `Scenarios: in red the ${coda} most expensive`),
-          ["\\(s\\)", "\\(d_s\\)", SOL.tilT("o", "s"), SOL.tilT("u", "s"), T("costo (€)", "cost (€)"), ...(r > 0 ? [SOL.tilT("\\xi", "s")] : [])], righe),
+          ["\\(s\\)", "\\(d_s\\)", SOL.tilT("o", "s"), SOL.tilT("u", "s"), T("costo", "cost"), ...(r > 0 ? [SOL.tilT("\\xi", "s")] : [])], righe),
       ], T("«—»: valore nullo.", "«—»: zero value."));
     },
     domanda: T("Porta \\(p\\) a 15,5: l'ordine ottimo sale da 110 a 120 unità. Porta \\(r\\) a 0,4: l'ordine sale a 130.",
@@ -945,10 +945,10 @@
     const rr = DATI_REG.rette, m = (DATI_REG.t || []).length;
     if (!rr || !m) return "";
     const [a, q] = rr;
-    return SOL.blocco(SOL.val(T("Valore ottimo", "Optimal value"), `${nt(q.f, 2)} ${T("pezzi", "pieces")}`, T("(retta \\(\\tau\\))", "(\\(\\tau\\) line)")), [
+    return SOL.blocco(SOL.val(T("Valore ottimo", "Optimal value"), nt(q.f, 2), T("(retta \\(\\tau\\))", "(\\(\\tau\\) line)")), [
       SOL.tab(T("Lo stesso LP con due valori di \\(\\tau\\)", "The same LP with two values of \\(\\tau\\)"),
         ["", M.tinta(FIG().navy, "\\(\\tau = 1/2\\)"), M.tinta(FIG().verde, `\\(\\tau = ${n(p.tau, 2)}\\)`)],
-        [[T(`${SOL.tilT("w")} (pezzi/°C)`, `${SOL.tilT("w")} (pieces/°C)`), nt(a.w, 3), nt(q.w, 3)], [T(`${SOL.tilT("b")} (pezzi)`, `${SOL.tilT("b")} (pieces)`), nt(a.b, 2), nt(q.b, 2)],
+        [[SOL.tilT("w"), nt(a.w, 3), nt(q.w, 3)], [SOL.tilT("b"), nt(a.b, 2), nt(q.b, 2)],
           [T(`giorni con ${SOL.tilT("u", "i")} > 0`, `days with ${SOL.tilT("u", "i")} > 0`), `${a.sopra} / ${m}`, `${q.sopra} / ${m}`],
           [T(`giorni con ${SOL.tilT("v", "i")} > 0`, `days with ${SOL.tilT("v", "i")} > 0`), `${a.sotto} / ${m}`, `${q.sotto} / ${m}`]]),
     ]);

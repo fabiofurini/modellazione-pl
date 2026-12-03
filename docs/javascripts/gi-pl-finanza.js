@@ -368,16 +368,16 @@
       const SOL = W.GI_PL_SOL, F = FIG(), ped = fx(v[0], 2), NM = NOMI();
       const ord = ordinePerdite(R.perdite), pieni = Math.floor(R.coda + 1e-9);
       const rosso = (s, testo) => (ord.indexOf(s) >= K - Math.ceil(R.coda - 1e-9) ? M.tinta(C.rosso, testo) : testo);
-      const quota = (x) => (x > 5e-5 ? pc(x, 1) : "—");
-      return SOL.blocco(SOL.val(`${M.tinta(F.rosso, `CVaR<sub>${ped}</sub>`)} ${T("minimo", "minimum")}`, `${fx(R.cvar)}%`, T("del capitale (perdita annua)", "of the capital (annual loss)")), [
+      const quota = (x) => (x > 5e-5 ? fx(x, 3) : "—");
+      return SOL.blocco(SOL.val(`${M.tinta(F.rosso, `CVaR<sub>${ped}</sub>`)} ${T("minimo", "minimum")}`, fx(R.cvar), T("del capitale (perdita annua)", "of the capital (annual loss)")), [
         SOL.tab(T(`Quote ${SOL.tilT("x", "i")} e soglia ${SOL.tilT("\\eta")}`, `Shares ${SOL.tilT("x", "i")} and threshold ${SOL.tilT("\\eta")}`), [...NM, SOL.tilT("\\eta")],
-          [[...R.x.map(quota), fx(R.var, 2) + "%"]]),
-        SOL.tab(T(`Perdite \\(\\ell_s\\) ed eccessi ${SOL.tilT("\\xi", "s")} (%); in rosso la coda (${scen(v[0])}${pieni < R.coda - 1e-9 ? ", l'ultimo in parte" : ""})`,
-          `Losses \\(\\ell_s\\) and excesses ${SOL.tilT("\\xi", "s")} (%); in red the tail (${scen(v[0])}${pieni < R.coda - 1e-9 ? ", the last one in part" : ""})`),
+          [[...R.x.map(quota), fx(R.var, 2)]]),
+        SOL.tab(T(`Perdite \\(\\ell_s\\) ed eccessi ${SOL.tilT("\\xi", "s")}; in rosso la coda (${scen(v[0])}${pieni < R.coda - 1e-9 ? ", l'ultimo in parte" : ""})`,
+          `Losses \\(\\ell_s\\) and excesses ${SOL.tilT("\\xi", "s")}; in red the tail (${scen(v[0])}${pieni < R.coda - 1e-9 ? ", the last one in part" : ""})`),
           ["\\(s\\)", "\\(\\ell_s\\)", SOL.tilT("\\xi", "s")], R.perdite.map((l, s) => [String(s + 1), rosso(s, fx(l)), SOL.z(R.xi[s], 2)])),
       ], T("«—»: valore nullo.", "«—»: zero value."));
     },
-    domanda: T("Porta \\(b\\) a 6%: UTL esce dal portafoglio e il CVaR sale a 10,58%. Porta \\(\\alpha\\) a 0,90: le quote diventano 20%, 40%, 40%.",
+    domanda: T("Porta \\(b\\) a 6%: UTL esce dal portafoglio e il CVaR sale a 10,58%. Porta \\(\\alpha\\) a 0,90: le quote diventano 0,2, 0,4 e 0,4.",
       "Set \\(b\\) to 6%: UTL leaves the portfolio and the CVaR rises to 10.58%. Set \\(\\alpha\\) to 0.90: the shares become 20%, 40%, 40%."),
   };
 
@@ -456,12 +456,12 @@
     },
     soluzione(A) {
       const SOL = W.GI_PL_SOL, x = A.lp.x, z = (q, c) => (Math.abs(q) < 0.5 * Math.pow(10, -c) ? "—" : fx(q, Math.abs(q - Math.round(q)) < 1e-6 ? 0 : c));
-      return SOL.blocco(SOL.val(T("Valore ottimo", "Optimal value"), `${fx(A.lp.z, 2)} €`,
-        A.tipoA ? T("(costo oggi della strategia: si incassa 1 €)", "(cost today of the strategy: one cashes 1 €)") : T("(nessuna strategia incassa denaro oggi senza rischio)", "(no strategy cashes money today without risk)")), [
+      return SOL.blocco(SOL.val(T("Valore ottimo", "Optimal value"), fx(A.lp.z, 2),
+        A.tipoA ? T("(costo oggi della strategia, che incassa 1)", "(cost today of the strategy, which cashes 1)") : T("(nessuna strategia incassa denaro oggi senza rischio)", "(no strategy cashes money today without risk)")), [
         SOL.tab(T(`Posizioni ${SOL.tilT("x", "i")} (negativa: vendita allo scoperto)`, `Positions ${SOL.tilT("x", "i")} (negative: short sale)`),
           [T("titolo \\(i\\)", "asset \\(i\\)"), "0", "1", "2"],
-          [[SOL.tilT("x", "i"), ...x.map((q) => z(q, 3))], [T(`costo oggi \\(s^0_i\\, ${SOL.til("x", "i")}\\) (€)`, `cost today \\(s^0_i\\, ${SOL.til("x", "i")}\\) (€)`), ...x.map((q, i) => z(q * A.s0[i], 3))]]),
-        SOL.tab(T(`Payoff domani \\(\\sum_i s^1_{ij}\\, ${SOL.til("x", "i")}\\) (€)`, `Payoff tomorrow \\(\\sum_i s^1_{ij}\\, ${SOL.til("x", "i")}\\) (€)`),
+          [[SOL.tilT("x", "i"), ...x.map((q) => z(q, 3))], [T(`costo oggi \\(s^0_i\\, ${SOL.til("x", "i")}\\)`, `cost today \\(s^0_i\\, ${SOL.til("x", "i")}\\)`), ...x.map((q, i) => z(q * A.s0[i], 3))]]),
+        SOL.tab(T(`Payoff domani \\(\\sum_i s^1_{ij}\\, ${SOL.til("x", "i")}\\)`, `Payoff tomorrow \\(\\sum_i s^1_{ij}\\, ${SOL.til("x", "i")}\\)`),
           [T("stato \\(j\\)", "state \\(j\\)"), ...A.lp.payoff.map((q, j) => String(j + 1))], [["", ...A.lp.payoff.map((q) => z(q, 2))]]),
       ], T("«—»: valore nullo.", "«—»: zero value."));
     },

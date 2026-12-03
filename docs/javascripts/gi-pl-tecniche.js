@@ -223,7 +223,8 @@
   const stato = (R, C) => M.tinta(C.rosso, R.stato === "illimitato" ? T("Illimitato.", "Unbounded.") : T("Inammissibile.", "Infeasible.")) + " " +
     (R.stato === "illimitato" ? T("Il valore della funzione obiettivo cresce senza limite.", "The objective function value grows without bound.")
       : T("Con questi dati nessuna soluzione rispetta tutti i vincoli: il simplesso si ferma alla fase 1.", "With these data no solution satisfies all the constraints: the simplex method stops in phase 1."));
-  const valore = (testo, R, unita, cifre = 2) => `${T("Valore ottimo", "Optimal value")} \\(z(\\text{LP})\\) = <b>${fq(R.z, cifre)} ${unita}</b>`;
+  // il valore ottimo senza unità di misura: le unità stanno in «Variabili» e «Dati» (Fabio, 3/12/2026)
+  const valore = (testo, R, cifre = 2) => `${T("Valore ottimo", "Optimal value")} \\(z(\\text{LP})\\) = <b>${fq(R.z, cifre)}</b>`;
   /** \\(\tilde x_{i}(\text{LP})\\): la notazione della soluzione dei capitoli (GI_PL_SOL.tilT) */
   const tl = (v, i = "") => SOL().tilT(v, i);
   /** la tabellina «Dimensioni» (GI_PL_DV.dim) */
@@ -298,8 +299,8 @@
     soluzione(R) {
       if (R.stato !== "ottimo") return "";
       const x = R.x;
-      return SOL().blocco(valore(T("Profitto massimo", "Maximum profit"), R, T("€ al giorno", "€ per day")), [
-        SOL().tab(T("Litri al giorno per prodotto", "Liters per day by product"), ["\\(i\\)", tl("x", "i"), tl("y", "i"), tl("z", "i"), T("totale / \\(w_i\\)", "total / \\(w_i\\)")],
+      return SOL().blocco(valore(T("Profitto massimo", "Maximum profit"), R), [
+        SOL().tab(T("Per prodotto", "By product"), ["\\(i\\)", tl("x", "i"), tl("y", "i"), tl("z", "i"), T("totale / \\(w_i\\)", "total / \\(w_i\\)")],
           [0, 1, 2].map((i) => [String(i + 1), z(x[i]), z(x[3 + i]), z(x[6 + i]), `${nt(x[i] + x[3 + i] + x[6 + i])} / ${nt(R.D.w[i])}`])),
       ], NULLO());
     },
@@ -363,9 +364,9 @@
     letture(R, v, st, C) { return R.stato !== "ottimo" ? stato(R, C) : ""; },
     soluzione(R) {
       if (R.stato !== "ottimo") return "";
-      return SOL().blocco(valore(T("Costo minimo", "Minimum cost"), R, T("€ al mese", "€ per month")), [
-        SOL().tab(T("Chili al mese di ogni alimento", "Kilograms per month of each food"), [T("alimento \\(i\\)", "food \\(i\\)"), ...R.x.map((q, i) => String(i + 1))],
-          [[`${tl("x", "i")} (kg)`, ...R.x.map((q) => z(q, 3))]]),
+      return SOL().blocco(valore(T("Costo minimo", "Minimum cost"), R), [
+        SOL().tab(T("Quantità di ogni alimento", "Quantity of each food"), [T("alimento \\(i\\)", "food \\(i\\)"), ...R.x.map((q, i) => String(i + 1))],
+          [[tl("x", "i"), ...R.x.map((q) => z(q, 3))]]),
       ], NULLO());
     },
     domanda: T("Porta \\(a_2\\) a 30: l'alimento 3 sale a \\(19/6\\) kg e il costo a \\(64/3\\) €. Porta \\(a_3\\) a 40: la dieta diventa inammissibile.",
@@ -441,8 +442,8 @@
     soluzione(R) {
       if (R.stato !== "ottimo") return "";
       const x = R.x;
-      return SOL().blocco(valore(T("Costo minimo", "Minimum cost"), R, T("€ al mese", "€ per month"), 4), [
-        SOL().tab(T(`Chili ${tl("x", "ik")}`, `Kilograms ${tl("x", "ik")}`),
+      return SOL().blocco(valore(T("Costo minimo", "Minimum cost"), R, 4), [
+        SOL().tab(T(`Quantità ${tl("x", "ik")}`, `Quantities ${tl("x", "ik")}`),
           [tx("i \\backslash k"), "1", "2", T("totale", "total")], [0, 1, 2].map((i) => [String(i + 1), z(x[2 * i], 4), z(x[2 * i + 1], 4), z(x[2 * i] + x[2 * i + 1], 4)])),
       ], NULLO());
     },
@@ -519,8 +520,8 @@
     soluzione(R) {
       if (R.stato !== "ottimo") return "";
       const x = R.x, D = R.D;
-      return SOL().blocco(valore(T("Costo minimo", "Minimum cost"), R, "€"), [
-        SOL().tab(T("Litri prodotti, acquistati e in magazzino", "Liters produced, bought and in stock"),
+      return SOL().blocco(valore(T("Costo minimo", "Minimum cost"), R), [
+        SOL().tab(T("Produzione, acquisti e magazzino", "Production, purchases and stock"),
           [T("giorno \\(t\\)", "day \\(t\\)"), "1", "2", "3", "4"],
           [[tl("x", "t"), ...[0, 1, 2, 3].map((t) => z(x[t]))], [tl("b", "t"), ...[0, 1, 2, 3].map((t) => z(x[4 + t]))],
             [tl("s", "t"), ...[0, 1, 2].map((t) => z(x[8 + t])), `${nt(D.ln)} (\\(\\ell_n\\))`]]),
@@ -632,8 +633,8 @@
     soluzione(R) {
       if (R.stato !== "ottimo") return "";
       const D = R.D, x = R.x;
-      return SOL().blocco(valore(T("Gradimento massimo", "Maximum taste score"), R, T("punti", "points"), 3), [
-        SOL().tab(T("Porzioni di ogni dolce", "Portions of each dessert"), ["", tl("x", "i"), T("grammi", "grams")],
+      return SOL().blocco(valore(T("Gradimento massimo", "Maximum taste score"), R, 3), [
+        SOL().tab(T("Porzioni di ogni dolce", "Portions of each dessert"), ["", tl("x", "i"), "\\(a_i\\, \\tilde x_i\\)"],
           [[T("torta di frutta", "fruit cake"), z(x[0], 4), z(D.a[0] * x[0], 2)], [T("gelato", "ice cream"), z(x[1], 4), z(D.a[1] * x[1], 2)]]),
       ], NULLO());
     },
@@ -704,8 +705,8 @@
     soluzione(R) {
       if (R.stato !== "ottimo") return "";
       const x = R.x;
-      return SOL().blocco(valore(T("Costo minimo", "Minimum cost"), R, "€"), [
-        SOL().tab(T("Chili prodotti e in magazzino", "Kilograms produced and in stock"),
+      return SOL().blocco(valore(T("Costo minimo", "Minimum cost"), R), [
+        SOL().tab(T("Produzione e magazzino", "Production and stock"),
           [T("giorno \\(t\\)", "day \\(t\\)"), "1", "2", "3", "4"],
           [[tl("x", "t"), ...[0, 1, 2, 3].map((t) => z(x[t]))], [tl("s", "t"), ...[0, 1, 2].map((t) => z(x[4 + t])), ""]]),
       ], NULLO());
@@ -778,8 +779,8 @@
     soluzione(R) {
       if (R.stato !== "ottimo") return "";
       const x = R.x, zm = (q) => (Math.abs(q) < 0.5 ? "—" : mig(q));
-      return SOL().blocco(valore(T("Ricavo massimo", "Maximum revenue"), R, "$", 0), [
-        SOL().tab(T("Barili di greggio \\(i\\) per prodotto", "Barrels of crude \\(i\\) by product"),
+      return SOL().blocco(valore(T("Ricavo massimo", "Maximum revenue"), R, 0), [
+        SOL().tab(T("Greggio \\(i\\) per prodotto", "Crude \\(i\\) by product"),
           ["", T("greggio 1", "crude 1"), T("greggio 2", "crude 2"), T("totale", "total")],
           [[T(`benzina ${tl("x", "i")}`, `gasoline ${tl("x", "i")}`), zm(x[0]), zm(x[1]), zm(x[0] + x[1])], [T(`gasolio ${tl("y", "i")}`, `heating oil ${tl("y", "i")}`), zm(x[2]), zm(x[3]), zm(x[2] + x[3])]]),
       ], NULLO());
@@ -848,8 +849,8 @@
     soluzione(R) {
       if (R.stato !== "ottimo") return "";
       const x = R.x, y = [x[0] - 2 * x[1], x[1] - x[2], x[2]], zm = (q) => (Math.abs(q) < 0.5 ? "—" : mig(q));
-      return SOL().blocco(valore(T("Ricavo massimo", "Maximum revenue"), R, "€", 0), [
-        SOL().tab(T("Unità prodotte e vendute", "Units produced and sold"),
+      return SOL().blocco(valore(T("Ricavo massimo", "Maximum revenue"), R, 0), [
+        SOL().tab(T("Farmaci prodotti e venduti", "Drugs produced and sold"),
           [T("farmaco \\(i\\)", "drug \\(i\\)"), "1", "2", "3"],
           [[tl("x", "i"), ...x.map(zm)], [T("vendute", "sold"), ...y.map((q) => zm(Math.max(0, q)))]]),
       ], NULLO());

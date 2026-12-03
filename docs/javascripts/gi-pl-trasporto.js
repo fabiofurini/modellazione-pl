@@ -142,8 +142,8 @@
     soluzione(Rr) {
       if (Rr.stato !== "ottimo") return T("Nessun piano ammissibile.", "No feasible plan.");
       const SOL = window.GI_PL_SOL, FR = window.GI_PL_FR;
-      return "<!--sol-tit-->" + SOL.blocco(`${T("Valore ottimo", "Optimal value")} \\(z(\\text{LP})\\) = <b>${FR.txt(Rr.z)} €</b>`, [
-        SOL.tab(T("Soluzione ottima \\(\\tilde x(\\text{LP})\\) (unità)", "Optimal solution \\(\\tilde x(\\text{LP})\\) (units)"),
+      return "<!--sol-tit-->" + SOL.blocco(`${T("Valore ottimo", "Optimal value")} \\(z(\\text{LP})\\) = <b>${FR.txt(Rr.z)}</b>`, [
+        SOL.tab(T("Soluzione ottima \\(\\tilde x(\\text{LP})\\)", "Optimal solution \\(\\tilde x(\\text{LP})\\)"),
           [tx("i \\backslash j"), "1", "2", "3"], Rr.x.map((r, i) => [String(i + 1), ...r.map((q) => FR.z(q))])),
       ], T("«—»: nessuna spedizione.", "«—»: no shipment."));
     },
