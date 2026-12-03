@@ -381,7 +381,7 @@
   const vDietaClassi = {
     etichetta: T("Dieta per più classi", "Diet for several classes"),
     cursori: [
-      { nome: "a_{11}", min: 0, max: 40, step: 2, val: 20, fmt: (x) => `${nt(x, 0)} ${T("g/mese", "g/month")}`,
+      { nome: "a_{1,1}", min: 0, max: 40, step: 2, val: 20, fmt: (x) => `${nt(x, 0)} ${T("g/mese", "g/month")}`,
         descr: T("grammi minimi del nutriente 1 nella dieta 1", "minimum grams of nutrient 1 in diet 1") },
       { nome: "w_3", min: 1, max: 12, step: 1, val: 6, fmt: (x) => `${nt(x, 0)} €/kg`,
         descr: T("costo di un chilogrammo dell'alimento 3", "cost of one kilogram of food 3") },
@@ -389,11 +389,11 @@
     calcola(v) {
       const D = { w: [5, 8, v[1]], g: D04.g, a: [[v[0], 10], [10, 20]], b: D04.b, c: D04.c.slice(), d: D04.d };
       const vars = [], righe = [], ix = (i, k) => 2 * i + k;
-      for (let i = 1; i <= 3; i++) for (let k = 1; k <= 2; k++) vars.push(`x_{${i}${k}}`);
+      for (let i = 1; i <= 3; i++) for (let k = 1; k <= 2; k++) vars.push(`x_{${i},${k}}`);
       [[">=", D.a, "\\alpha", T("minimo", "minimum")], ["<=", D.b, "\\beta", T("massimo", "maximum")]].forEach(([rel, L, sim, parola]) => {
         for (let k = 0; k < 2; k++) for (let j = 0; j < 2; j++) {
           const a = new Array(6).fill(0); for (let i = 0; i < 3; i++) a[ix(i, k)] = D.g[i][j];
-          righe.push({ a, rel, b: L[k][j], nome: T(`dieta ${k + 1}, nutriente ${j + 1}, ${parola}`, `diet ${k + 1}, nutrient ${j + 1}, ${parola}`), duale: `${sim}_{${k + 1}${j + 1}}`, unita: "€/g" });
+          righe.push({ a, rel, b: L[k][j], nome: T(`dieta ${k + 1}, nutriente ${j + 1}, ${parola}`, `diet ${k + 1}, nutrient ${j + 1}, ${parola}`), duale: `${sim}_{${k + 1},${j + 1}}`, unita: "€/g" });
         }
       });
       [[">=", D.c, "\\gamma", T("minimo", "minimum")], ["<=", D.d, "\\delta", T("massimo", "maximum")]].forEach(([rel, L, sim, parola]) => {
@@ -447,8 +447,8 @@
           [tx("i \\backslash k"), "1", "2", T("totale", "total")], [0, 1, 2].map((i) => [String(i + 1), z(x[2 * i], 4), z(x[2 * i + 1], 4), z(x[2 * i] + x[2 * i + 1], 4)])),
       ], NULLO());
     },
-    domanda: T("Porta \\(w_3\\) a 1: la dieta 2 usa solo l'alimento 3. Porta \\(a_{11}\\) a 40: la dieta 1 prende tutti i 5 kg dell'alimento 1 e il costo sale a 93 €.",
-      "Set \\(w_3\\) to 1: diet 2 uses food 3 only. Set \\(a_{11}\\) to 40: diet 1 takes all 5 kg of food 1 and the cost rises to 93 €."),
+    domanda: T("Porta \\(w_3\\) a 1: la dieta 2 usa solo l'alimento 3. Porta \\(a_{1,1}\\) a 40: la dieta 1 prende tutti i 5 kg dell'alimento 1 e il costo sale a 93 €.",
+      "Set \\(w_3\\) to 1: diet 2 uses food 3 only. Set \\(a_{1,1}\\) to 40: diet 1 takes all 5 kg of food 1 and the cost rises to 93 €."),
     tabella: (R, DV) => DIM(["n", R.D.a.length], ["s", R.D.w.length], ["r", R.D.g[0].length]) + DV.tab(T("Alimenti", "Foods"), ["\\(i\\)", T("\\(w_i\\) (€/kg)", "\\(w_i\\) (€/kg)"), "\\(c_i\\) (kg)", "\\(d_i\\) (kg)"],
       R.D.w.map((w, i) => [String(i + 1), DV.t(w), DV.t(R.D.c[i]), DV.t(R.D.d[i])])),
   };

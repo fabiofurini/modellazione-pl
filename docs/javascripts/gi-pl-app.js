@@ -203,7 +203,7 @@
     const rhsTex = (r, c) => (typeof r === "number" ? fmt(r, c ?? 2) : r ?? "");
     const righe = [{ lab: P.senso === "max" ? "\\max" : "\\min", c: P.c, cifre: P.cifreObj ?? P.cifre ?? 3 }];
     // con P.limiti i limiti semplici x_j <= u (una sola variabile, coefficiente 1) si scrivono come la riga del dominio:
-    // una riga per valore di u, le variabili nelle loro colonne separate da virgole («x_{11}, ..., x_{16} <= 11»)
+    // una riga per valore di u, le variabili nelle loro colonne separate da virgole («x_{1,1}, ..., x_{1,6} <= 11»)
     const semplice = (r) => P.limiti && r.rel === "<=" && r.a.filter(nz).length === 1 && Math.abs(r.a.find(nz) - 1) < 1e-12;
     const limiti = new Map();
     P.righe.filter((r) => !semplice(r)).forEach((r, i) => righe.push({ lab: i ? "" : SA(), c: r.a, rel: r.rel, rhs: rhsTex(r.rhs, r.cifre ?? P.cifre), cifre: r.cifre ?? P.cifre ?? 3 }));
@@ -551,12 +551,12 @@
         x_{it} &\\ge 0, & ${it}, \\\\
         s_{it} &\\ge 0, & ${PER("i", "n")},~\\forall t \\in \\{1, 2, \\dots, m-1\\}.`;
       const fD = v[0] / 100, fC = v[1] / 100;
-      // un solo array dalle righe del simplesso (R.lp, colonne x_{11}, ..., x_{nm}, s_{11}, ..., s_{n,m-1});
-      // forma matriciale stretta (Fabio): una colonna per variabile, x_{11}, ..., x_{33}, s_{11}, s_{12}, ..., s_{32}
+      // un solo array dalle righe del simplesso (R.lp, colonne x_{1,1}, ..., x_{nm}, s_{1,1}, ..., s_{n,m-1});
+      // forma matriciale stretta (Fabio): una colonna per variabile, x_{1,1}, ..., x_{3,3}, s_{1,1}, s_{1,2}, ..., s_{3,2}
       // (le scorte solo nei mesi 1..m-1), ogni riga su una sola riga dell'array
       const nS = nT - 1, lp = R.lp, kx = (i, t) => i * nT + t, ks = (i, t) => nI * nT + i * nS + t, vars = [], px = [], ps = [];
-      for (let i = 0; i < nI; i++) for (let t = 0; t < nT; t++) { vars[kx(i, t)] = `x_{${i + 1}${t + 1}}`; px.push(kx(i, t)); }
-      for (let i = 0; i < nI; i++) for (let t = 0; t < nS; t++) { vars[ks(i, t)] = `s_{${i + 1}${t + 1}}`; ps.push(ks(i, t)); }
+      for (let i = 0; i < nI; i++) for (let t = 0; t < nT; t++) { vars[kx(i, t)] = `x_{${i + 1},${t + 1}}`; px.push(kx(i, t)); }
+      for (let i = 0; i < nI; i++) for (let t = 0; t < nS; t++) { vars[ks(i, t)] = `s_{${i + 1},${t + 1}}`; ps.push(ks(i, t)); }
       const pezzi = [[...px, ...ps]];
       const num = numLP({ senso: "min", vars, c: lp.c, cifre: 2, pezzi, fmt: FR.tex,
         righe: lp.A.map((a, k) => ({ a, rel: lp.rel[k], rhs: lp.b[k], cifre: k < nI * nT ? 2 : 1 })) });
@@ -604,8 +604,8 @@
         [F.rosso, T("satura = vincolo di capacità attivo", "binding = capacity constraint active"), "testo"]], C);
     },
     legenda: (C) => [
-      ...COL_PROD().map((c, i) => [c, T(`prodotto ${i + 1}: ore macchina \\(a_${i + 1} x_{${i + 1}t}\\) (in alto), produzione \\(x_{${i + 1}t}\\) e domanda \\(d_{${i + 1}t}\\) (in basso), scorte \\(s_{${i + 1}t}\\)`,
-        `product ${i + 1}: machine hours \\(a_${i + 1} x_{${i + 1}t}\\) (top), production \\(x_{${i + 1}t}\\) and demand \\(d_{${i + 1}t}\\) (bottom), inventory \\(s_{${i + 1}t}\\)`), "pieno"]),
+      ...COL_PROD().map((c, i) => [c, T(`prodotto ${i + 1}: ore macchina \\(a_${i + 1} x_{${i + 1},t}\\) (in alto), produzione \\(x_{${i + 1},t}\\) e domanda \\(d_{${i + 1},t}\\) (in basso), scorte \\(s_{${i + 1},t}\\)`,
+        `product ${i + 1}: machine hours \\(a_${i + 1} x_{${i + 1},t}\\) (top), production \\(x_{${i + 1},t}\\) and demand \\(d_{${i + 1},t}\\) (bottom), inventory \\(s_{${i + 1},t}\\)`), "pieno"]),
       [FIG().rosso, T("capacità \\(b_t\\) (ore disponibili); satura: vincolo di capacità attivo, tutte le ore usate", "capacity \\(b_t\\) (hours available); binding: capacity constraint active, all hours used"), "dashed"],
     ],
     letture(R, v, st, C) {
@@ -655,9 +655,9 @@
       // un solo array dalle righe del simplesso (R.lp): una colonna per ogni coppia furgone-ora di collegamento
       // (d = 1 h); righe: energia di ogni furgone, rete in ogni ora (a destra k - b_t), potenza del caricatore
       // forma matriciale stretta: una colonna per variabile, ogni riga su una sola riga; le colonne vanno per ora
-      // (x_{11}, x_{21}, x_{12}, x_{22}, ...), così ogni riga della rete ha le sue variabili affiancate;
+      // (x_{1,1}, x_{2,1}, x_{1,2}, x_{2,2}, ...), così ogni riga della rete ha le sue variabili affiancate;
       // i limiti x_{vt} <= p_v come la riga del dominio, uno per valore di p_v
-      const lp = R.lp, vars = lp.vars.map(([j, t]) => `x_{${j + 1}${t + 1}}`), pezzi = [[]];
+      const lp = R.lp, vars = lp.vars.map(([j, t]) => `x_{${j + 1},${t + 1}}`), pezzi = [[]];
       for (let t = 0; t < nT; t++) pezzi[0].push(...lp.vars.map((u, w) => w).filter((w) => lp.vars[w][1] === t));
       const num = numLP({ senso: "min", vars, c: lp.c, cifre: 3, pezzi, limiti: true,
         righe: lp.A.map((a, k) => ({ a, rel: lp.rel[k], rhs: lp.b[k], cifre: k < nV ? 2 : 1 })) });
@@ -677,8 +677,8 @@
         `<br><b>Variables:</b> \\(x_{vt} \\ge 0\\): power assigned to van \\(v\\) in hour \\(t\\) (kW), with \\(v \\in \\{1, \\dots, n\\}\\) and \\(t \\in \\{1, \\dots, m\\}\\).` +
         `<br><b>Data:</b> \\(n\\): number of vans; \\(m\\): number of hours (hour \\(t\\) runs from \\(t-1\\) to \\(t\\)); \\(d\\): length of an hour; \\(c_t\\): energy price in hour \\(t\\) (€/kWh); \\(e_v\\): energy required by van \\(v\\) before departure (kWh); \\(r\\): charging efficiency, the share of the energy drawn that reaches the battery; \\(a_{vt}\\): 1 if van \\(v\\) is plugged in during hour \\(t\\), 0 otherwise; \\(\\bar p_v\\): power of the charger of van \\(v\\) (kW); \\(b_t\\): base load of the building in hour \\(t\\) (kW); \\(k\\): maximum power drawn from the meter (kW); with \\(v \\in \\{1, \\dots, n\\}\\) and \\(t \\in \\{1, \\dots, m\\}\\).` + TABS),
       sim, num,
-      T("\\(x_{14}\\): furgone 1 nell'ora 4, dalle 3 alle 4. Nelle ore in cui un furgone non è collegato (\\(a_{vt} = 0\\)) la sua variabile vale 0 e non compare. Righe: energia dei furgoni, rete in ogni ora (a destra \\(k - b_t\\)), potenza dei caricatori.",
-        "\\(x_{14}\\): van 1 in hour 4, from 3 to 4 am. In the hours when a van is not plugged in (\\(a_{vt} = 0\\)) its variable is 0 and does not appear. Rows: energy of the vans, grid in every hour (on the right \\(k - b_t\\)), charger power."));
+      T("\\(x_{1,4}\\): furgone 1 nell'ora 4, dalle 3 alle 4. Nelle ore in cui un furgone non è collegato (\\(a_{vt} = 0\\)) la sua variabile vale 0 e non compare. Righe: energia dei furgoni, rete in ogni ora (a destra \\(k - b_t\\)), potenza dei caricatori.",
+        "\\(x_{1,4}\\): van 1 in hour 4, from 3 to 4 am. In the hours when a van is not plugged in (\\(a_{vt} = 0\\)) its variable is 0 and does not appear. Rows: energy of the vans, grid in every hour (on the right \\(k - b_t\\)), charger power."));
     },
     disegna(crea, R, v, C, S) {
       if (R.stato !== "ottimo") return avviso(crea, S, C, T("Inammissibile: con questi dati i furgoni non si ricaricano in tempo", "Infeasible: with these data the vans cannot be charged in time"));

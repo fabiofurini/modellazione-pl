@@ -57,7 +57,7 @@
   const vTrasporto = {
     etichetta: T("Trasporto", "Transportation"),
     cursori: [
-      { nome: T("\\text{costo}\\ f_{13}", "\\text{cost}\\ f_{13}"), min: 1, max: 11, step: 2, val: 5,
+      { nome: T("\\text{costo}\\ f_{1,3}", "\\text{cost}\\ f_{1,3}"), min: 1, max: 11, step: 2, val: 5,
         fmt: (x) => T(`${x} € per unità`, `${x} € per unit`),
         descr: T("costo di un'unità dal magazzino 1 al cliente 3", "cost of one unit from warehouse 1 to customer 3") },
       { nome: T("\\text{capacità}\\ d_1", "\\text{capacity}\\ d_1"), min: 40, max: 100, step: 2.5, val: 62.5,   // passi di 2,5: anche soluzioni frazionarie (65/2, 15/2)
@@ -72,7 +72,7 @@
         \\sum_{i=1}^{s} x_{ij} &= e_j, & \\forall j \\in \\{1, \\dots, r\\}, \\\\
         x_{ij} &\\ge 0, & \\forall i \\in \\{1, \\dots, s\\},~\\forall j \\in \\{1, \\dots, r\\}.`;
       const vars = [];
-      for (let i = 0; i < S; i++) for (let j = 0; j < R; j++) vars.push(`x_{${i + 1}${j + 1}}`);
+      for (let i = 0; i < S; i++) for (let j = 0; j < R; j++) vars.push(`x_{${i + 1},${j + 1}}`);
       const num = NUM.numLP({ senso: "min", vars, c: Rr.lp.c, cifre: 0,
         righe: Rr.lp.A.map((a, k) => ({ a, rel: Rr.lp.rel[k], rhs: Rr.lp.b[k] })) },
         T(`Il modello LP dell'istanza: ${vars.length} variabili, ${Rr.lp.b.length} vincoli.`, `The LP model of the instance: ${vars.length} variables, ${Rr.lp.b.length} constraints.`));
@@ -147,8 +147,8 @@
           [tx("i \\backslash j"), "1", "2", "3"], Rr.x.map((r, i) => [String(i + 1), ...r.map((q) => FR.z(q))])),
       ], T("«—»: nessuna spedizione.", "«—»: no shipment."));
     },
-    domanda: T("Porta \\(f_{13}\\) a 7: il magazzino 1 serve anche il cliente 2. Porta \\(d_1\\) a 60: la soluzione diventa intera.",
-      "Set \\(f_{13}\\) to 7: warehouse 1 also serves customer 2. Set \\(d_1\\) to 60: the solution becomes integer."),
+    domanda: T("Porta \\(f_{1,3}\\) a 7: il magazzino 1 serve anche il cliente 2. Porta \\(d_1\\) a 60: la soluzione diventa intera.",
+      "Set \\(f_{1,3}\\) to 7: warehouse 1 also serves customer 2. Set \\(d_1\\) to 60: the solution becomes integer."),
   };
 
   window.GI_RICETTE["pl-trasporto"] = () => {

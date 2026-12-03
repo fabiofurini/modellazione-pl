@@ -54,7 +54,7 @@ $$
     Una soluzione ottima è
 
     $$
-    \tilde x_{11} = 30, \qquad \tilde x_{12} = 20, \qquad \tilde x_{21} = 0, \qquad \tilde x_{22} = 60 ,
+    \tilde x_{1,1} = 30, \qquad \tilde x_{1,2} = 20, \qquad \tilde x_{2,1} = 0, \qquad \tilde x_{2,2} = 60 ,
     $$
 
     con valore ottimo

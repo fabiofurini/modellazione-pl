@@ -180,7 +180,7 @@ Insieme alla soluzione arrivano gratis quattro numeri per ogni vincolo e variabi
 
 !!! example "Costi ridotti in pratica: conviene una terza variabile?"
     Aggiungiamo all'LP 2×2 una variabile $x_3 \ge 0$ con coefficiente $c_3 = 20$
-    e consumi $a_{13} = a_{23} = 1$. Ai prezzi ombra le risorse assorbite valgono
+    e consumi $a_{1,3} = a_{2,3} = 1$. Ai prezzi ombra le risorse assorbite valgono
 
     $$
     1 \cdot 14 + 1 \cdot 8 = 22 > 20 = c_3 ,

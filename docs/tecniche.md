@@ -885,16 +885,16 @@ Nove modelli svolti, come nella dispensa: l'enunciato, le domande e lo svolgimen
 
             $$
             \begin{array}{rrcrcrcrcrcrcrcrcr}
-            {\min} & {2\,x_{11}} & {+} & {4\,x_{12}} & {+} & {3\,x_{21}} & {+} & {x_{22}} & {+} & {3\,y_{11}} & {+} & {5\,y_{12}} & {+} & {4\,y_{21}} & {+} & {2\,y_{22}} \\[1ex]
-            \text{soggetto a} & {x_{11}} & {+} & {x_{12}} &  &  &  &  &  &  &  &  &  &  &  &  & {\le} & {50} \\[1ex]
-            &  &  &  &  & {x_{21}} & {+} & {x_{22}} &  &  &  &  &  &  &  &  & {\le} & {40} \\[1ex]
-            & {x_{11}} &  &  & {+} & {x_{21}} &  &  & {-} & {y_{11}} & {-} & {y_{12}} &  &  &  &  & {=} & {0} \\[1ex]
-            &  &  & {x_{12}} &  &  & {+} & {x_{22}} &  &  &  &  & {-} & {y_{21}} & {-} & {y_{22}} & {=} & {0} \\[1ex]
-            & {x_{11}} &  &  & {+} & {x_{21}} &  &  &  &  &  &  &  &  &  &  & {\le} & {50} \\[1ex]
-            &  &  & {x_{12}} &  &  & {+} & {x_{22}} &  &  &  &  &  &  &  &  & {\le} & {40} \\[1ex]
-            &  &  &  &  &  &  &  &  & {y_{11}} &  &  & {+} & {y_{21}} &  &  & {\ge} & {30} \\[1ex]
-            &  &  &  &  &  &  &  &  &  &  & {y_{12}} &  &  & {+} & {y_{22}} & {\ge} & {50} \\[1ex]
-            & {x_{11},} &  & {x_{12},} &  & {x_{21},} &  & {x_{22},} &  & {y_{11},} &  & {y_{12},} &  & {y_{21},} &  & {y_{22}} & {\ge} & {0}
+            {\min} & {2\,x_{1,1}} & {+} & {4\,x_{1,2}} & {+} & {3\,x_{2,1}} & {+} & {x_{2,2}} & {+} & {3\,y_{1,1}} & {+} & {5\,y_{1,2}} & {+} & {4\,y_{2,1}} & {+} & {2\,y_{2,2}} \\[1ex]
+            \text{soggetto a} & {x_{1,1}} & {+} & {x_{1,2}} &  &  &  &  &  &  &  &  &  &  &  &  & {\le} & {50} \\[1ex]
+            &  &  &  &  & {x_{2,1}} & {+} & {x_{2,2}} &  &  &  &  &  &  &  &  & {\le} & {40} \\[1ex]
+            & {x_{1,1}} &  &  & {+} & {x_{2,1}} &  &  & {-} & {y_{1,1}} & {-} & {y_{1,2}} &  &  &  &  & {=} & {0} \\[1ex]
+            &  &  & {x_{1,2}} &  &  & {+} & {x_{2,2}} &  &  &  &  & {-} & {y_{2,1}} & {-} & {y_{2,2}} & {=} & {0} \\[1ex]
+            & {x_{1,1}} &  &  & {+} & {x_{2,1}} &  &  &  &  &  &  &  &  &  &  & {\le} & {50} \\[1ex]
+            &  &  & {x_{1,2}} &  &  & {+} & {x_{2,2}} &  &  &  &  &  &  &  &  & {\le} & {40} \\[1ex]
+            &  &  &  &  &  &  &  &  & {y_{1,1}} &  &  & {+} & {y_{2,1}} &  &  & {\ge} & {30} \\[1ex]
+            &  &  &  &  &  &  &  &  &  &  & {y_{1,2}} &  &  & {+} & {y_{2,2}} & {\ge} & {50} \\[1ex]
+            & {x_{1,1},} &  & {x_{1,2},} &  & {x_{2,1},} &  & {x_{2,2},} &  & {y_{1,1},} &  & {y_{1,2},} &  & {y_{2,1},} &  & {y_{2,2}} & {\ge} & {0}
             \end{array}
             $$
 
@@ -902,8 +902,8 @@ Nove modelli svolti, come nella dispensa: l'enunciato, le domande e lo svolgimen
 
             $$
             \begin{gathered}
-            \bar x_{11} = 50,~~\bar x_{12} = 0,~~\bar x_{21} = 0,~~\bar x_{22} = 30,\\[0.5ex]
-            \bar y_{11} = 30,~~\bar y_{12} = 20,~~\bar y_{21} = 0,~~\bar y_{22} = 30
+            \bar x_{1,1} = 50,~~\bar x_{1,2} = 0,~~\bar x_{2,1} = 0,~~\bar x_{2,2} = 30,\\[0.5ex]
+            \bar y_{1,1} = 30,~~\bar y_{1,2} = 20,~~\bar y_{2,1} = 0,~~\bar y_{2,2} = 30
             \end{gathered}
             $$
 
@@ -1000,8 +1000,8 @@ Nove modelli svolti, come nella dispensa: l'enunciato, le domande e lo svolgimen
 
             $$
             \begin{gathered}
-            \tilde x_{11} = 40,~~\tilde x_{12} = 0,~~\tilde x_{21} = 0,~~\tilde x_{22} = 40,\\[0.5ex]
-            \tilde y_{11} = 30,~~\tilde y_{12} = 10,~~\tilde y_{21} = 0,~~\tilde y_{22} = 40
+            \tilde x_{1,1} = 40,~~\tilde x_{1,2} = 0,~~\tilde x_{2,1} = 0,~~\tilde x_{2,2} = 40,\\[0.5ex]
+            \tilde y_{1,1} = 30,~~\tilde y_{1,2} = 10,~~\tilde y_{2,1} = 0,~~\tilde y_{2,2} = 40
             \end{gathered}
             $$
 
@@ -1011,7 +1011,7 @@ Nove modelli svolti, come nella dispensa: l'enunciato, le domande e lo svolgimen
 
             - lo stabilimento 1 e il deposito 1 non sono saturi ($40 < 50$), quindi $\tilde\lambda_1 = 0$ e $\tilde\theta_1 = 0$;
 
-            - le variabili $\tilde x_{11}$, $\tilde x_{22}$, $\tilde y_{11}$, $\tilde y_{12}$ e $\tilde y_{22}$ sono positive, quindi i corrispondenti vincoli duali sono soddisfatti all'uguaglianza:
+            - le variabili $\tilde x_{1,1}$, $\tilde x_{2,2}$, $\tilde y_{1,1}$, $\tilde y_{1,2}$ e $\tilde y_{2,2}$ sono positive, quindi i corrispondenti vincoli duali sono soddisfatti all'uguaglianza:
 
                 $$
                 \begin{cases}
@@ -1023,7 +1023,7 @@ Nove modelli svolti, come nella dispensa: l'enunciato, le domande e lo svolgimen
                 \end{cases}
                 $$
 
-            Otteniamo $\tilde\mu_1 = 2$, $\tilde\pi_1 = 5$, $\tilde\pi_2 = 7$, $\tilde\mu_2 = 5$ e $\lambda_2 + \theta_2 = -4$. L'ultima equazione ha molte soluzioni: dobbiamo sceglierne una che soddisfi anche i vincoli duali di $x_{12}$ e $x_{21}$, cioè $\theta_2 \le 4 - 5 = -1$ e $\lambda_2 \le 3 - 2 = 1$, e le condizioni di segno. Per esempio, $\tilde\theta_2 = -1$ e $\tilde\lambda_2 = -3$. Il restante vincolo duale, di $y_{21}$, è soddisfatto: $-5 + 5 = 0 \le 4$. La soluzione duale
+            Otteniamo $\tilde\mu_1 = 2$, $\tilde\pi_1 = 5$, $\tilde\pi_2 = 7$, $\tilde\mu_2 = 5$ e $\lambda_2 + \theta_2 = -4$. L'ultima equazione ha molte soluzioni: dobbiamo sceglierne una che soddisfi anche i vincoli duali di $x_{1,2}$ e $x_{2,1}$, cioè $\theta_2 \le 4 - 5 = -1$ e $\lambda_2 \le 3 - 2 = 1$, e le condizioni di segno. Per esempio, $\tilde\theta_2 = -1$ e $\tilde\lambda_2 = -3$. Il restante vincolo duale, di $y_{2,1}$, è soddisfatto: $-5 + 5 = 0 \le 4$. La soluzione duale
 
             $$
             \tilde\lambda_1 = 0,~~\tilde\lambda_2 = -3,~~\tilde\mu_1 = 2,~~\tilde\mu_2 = 5,~~\tilde\theta_1 = 0,~~\tilde\theta_2 = -1,~~\tilde\pi_1 = 5,~~\tilde\pi_2 = 7
@@ -1359,12 +1359,12 @@ Nove modelli svolti, come nella dispensa: l'enunciato, le domande e lo svolgimen
             $$
             \begin{array}{rrcrcrcrcrcrcrcr}
             {\min} &  &  &  &  &  &  &  &  &  &  &  &  & {w} \\[1ex]
-            \text{soggetto a} & {x_{11}} &  &  &  &  & {+} & {x_{21}} &  &  &  &  &  &  & {=} & {1} \\[1ex]
-            &  &  & {x_{12}} &  &  &  &  & {+} & {x_{22}} &  &  &  &  & {=} & {1} \\[1ex]
-            &  &  &  &  & {x_{13}} &  &  &  &  & {+} & {x_{23}} &  &  & {=} & {1} \\[1ex]
-            & {-2\,x_{11}} & {-} & {4\,x_{12}} & {-} & {4\,x_{13}} &  &  &  &  &  &  & {+} & {w} & {\ge} & {0} \\[1ex]
-            &  &  &  &  &  & {-} & {4\,x_{21}} & {-} & {12\,x_{22}} & {-} & {12\,x_{23}} & {+} & {w} & {\ge} & {0} \\[1ex]
-            & {x_{11},} &  & {x_{12},} &  & {x_{13},} &  & {x_{21},} &  & {x_{22},} &  & {x_{23}} &  &  & {\ge} & {0} \\[1ex]
+            \text{soggetto a} & {x_{1,1}} &  &  &  &  & {+} & {x_{2,1}} &  &  &  &  &  &  & {=} & {1} \\[1ex]
+            &  &  & {x_{1,2}} &  &  &  &  & {+} & {x_{2,2}} &  &  &  &  & {=} & {1} \\[1ex]
+            &  &  &  &  & {x_{1,3}} &  &  &  &  & {+} & {x_{2,3}} &  &  & {=} & {1} \\[1ex]
+            & {-2\,x_{1,1}} & {-} & {4\,x_{1,2}} & {-} & {4\,x_{1,3}} &  &  &  &  &  &  & {+} & {w} & {\ge} & {0} \\[1ex]
+            &  &  &  &  &  & {-} & {4\,x_{2,1}} & {-} & {12\,x_{2,2}} & {-} & {12\,x_{2,3}} & {+} & {w} & {\ge} & {0} \\[1ex]
+            & {x_{1,1},} &  & {x_{1,2},} &  & {x_{1,3},} &  & {x_{2,1},} &  & {x_{2,2},} &  & {x_{2,3}} &  &  & {\ge} & {0} \\[1ex]
             &  &  &  &  &  &  &  &  &  &  &  &  & {w} & {\gtreqless} & {0}
             \end{array}
             $$
@@ -1372,7 +1372,7 @@ Nove modelli svolti, come nella dispensa: l'enunciato, le domande e lo svolgimen
         3. Per esempio, assegnando ogni lavoro interamente a una macchina, i lavori $2$ e $3$ alla macchina $1$ e il lavoro $1$ alla macchina $2$:
 
             $$
-            \bar x_{11} = 0,~~\bar x_{12} = 1,~~\bar x_{13} = 1,~~\bar x_{21} = 1,~~\bar x_{22} = 0,~~\bar x_{23} = 0,
+            \bar x_{1,1} = 0,~~\bar x_{1,2} = 1,~~\bar x_{1,3} = 1,~~\bar x_{2,1} = 1,~~\bar x_{2,2} = 0,~~\bar x_{2,3} = 0,
             $$
 
             i tempi di lavoro delle due macchine sono $4 + 4 = 8$ e $4$ ore, e ponendo
@@ -1458,12 +1458,12 @@ Nove modelli svolti, come nella dispensa: l'enunciato, le domande e lo svolgimen
         5. La soluzione della domanda è
 
             $$
-            \tilde x_{11} = 0,~~\tilde x_{12} = \tfrac{3}{4},~~\tilde x_{13} = 1,~~\tilde x_{21} = 1,~~\tilde x_{22} = \tfrac{1}{4},~~\tilde x_{23} = 0,
+            \tilde x_{1,1} = 0,~~\tilde x_{1,2} = \tfrac{3}{4},~~\tilde x_{1,3} = 1,~~\tilde x_{2,1} = 1,~~\tilde x_{2,2} = \tfrac{1}{4},~~\tilde x_{2,3} = 0,
             $$
 
             in cui i tempi di lavoro delle due macchine sono $4 \cdot \frac{3}{4} + 4 \cdot 1 = 7$ e $4 \cdot 1 + 12 \cdot \frac{1}{4} = 7$ ore: con $\tilde w = 7$ è ammissibile, con valore $7$.
 
-            Le variabili $\tilde x_{12}$, $\tilde x_{13}$, $\tilde x_{21}$, $\tilde x_{22}$ e $\tilde w$ sono positive, quindi, per le condizioni degli scarti complementari, i corrispondenti vincoli duali sono soddisfatti all'uguaglianza:
+            Le variabili $\tilde x_{1,2}$, $\tilde x_{1,3}$, $\tilde x_{2,1}$, $\tilde x_{2,2}$ e $\tilde w$ sono positive, quindi, per le condizioni degli scarti complementari, i corrispondenti vincoli duali sono soddisfatti all'uguaglianza:
 
             $$
             \begin{cases}
@@ -1475,7 +1475,7 @@ Nove modelli svolti, come nella dispensa: l'enunciato, le domande e lo svolgimen
             \end{cases}
             $$
 
-            Dalla prima e dalla quarta equazione, $\lambda_1 = 3\,\lambda_2$, quindi $\tilde\lambda_2 = \frac{1}{4}$ e $\tilde\lambda_1 = \frac{3}{4}$; allora $\tilde\mu_1 = 1$, $\tilde\mu_2 = 3$ e $\tilde\mu_3 = 3$. I restanti vincoli duali, di $x_{11}$ e $x_{23}$, sono soddisfatti: $1 - 2 \cdot \frac{3}{4} = -\frac{1}{2} \le 0$ e $3 - 12 \cdot \frac{1}{4} = 0 \le 0$; inoltre $\tilde\lambda_1, \tilde\lambda_2 \ge 0$. Quindi la soluzione duale
+            Dalla prima e dalla quarta equazione, $\lambda_1 = 3\,\lambda_2$, quindi $\tilde\lambda_2 = \frac{1}{4}$ e $\tilde\lambda_1 = \frac{3}{4}$; allora $\tilde\mu_1 = 1$, $\tilde\mu_2 = 3$ e $\tilde\mu_3 = 3$. I restanti vincoli duali, di $x_{1,1}$ e $x_{2,3}$, sono soddisfatti: $1 - 2 \cdot \frac{3}{4} = -\frac{1}{2} \le 0$ e $3 - 12 \cdot \frac{1}{4} = 0 \le 0$; inoltre $\tilde\lambda_1, \tilde\lambda_2 \ge 0$. Quindi la soluzione duale
 
             $$
             \tilde\mu_1 = 1,~~\tilde\mu_2 = 3,~~\tilde\mu_3 = 3,~~\tilde\lambda_1 = \tfrac{3}{4},~~\tilde\lambda_2 = \tfrac{1}{4}
@@ -1810,3 +1810,4 @@ Nove modelli svolti, come nella dispensa: l'enunciato, le domande e lo svolgimen
 
             cioè il costo minimo è di $10800$ euro al giorno. In questa istanza la soluzione ottima è intera, quindi è anche un piano ottimo con numeri interi di infermieri.
     <!-- soluzione:fine -->
+

@@ -263,8 +263,8 @@ Descrizione della funzione obiettivo e dei vincoli:
 
 Con i 10 scenari il modello ha 32 variabili ($x_1$, $x_2$, 20 acquisti e 10 domande non
 servite) e 30 vincoli; con il CVaR si aggiungono $\eta$, le 10 $\xi_s$ e 10 righe: 43
-variabili e 40 vincoli. Per lo scenario 4, per esempio: $f_{14} \le 0{,}5\,x_1$,
-$f_{24} \le x_2$ e $f_{14} + f_{24} + u_4 \ge 100$.
+variabili e 40 vincoli. Per lo scenario 4, per esempio: $f_{1,4} \le 0{,}5\,x_1$,
+$f_{2,4} \le x_2$ e $f_{1,4} + f_{2,4} + u_4 \ge 100$.
 
 ```text
 r = 0,00: prenoto F1 120  F2   0   costo medio 758   CVaR80 1050   servizio  89,2%

@@ -18,7 +18,7 @@
   /** come il lot sizing di Modellazione MIP, senza la binaria: x_{i1} - s_{i1} = d_{i1} - r_{i0};
    *  x_{it} + s_{i,t-1} - s_{it} = d_{it} (t = 2..m-1); x_{im} + s_{i,m-1} = d_{im} + r_{im}. Le scorte s_{it}
    *  sono variabili solo per t = 1..m-1 (a fine orizzonte la scorta è il dato r_{im}).
-   *  Colonne: x_{11}, ..., x_{nm}, poi s_{11}, ..., s_{1,m-1}, ..., s_{n,m-1}. */
+   *  Colonne: x_{1,1}, ..., x_{nm}, poi s_{1,1}, ..., s_{1,m-1}, ..., s_{n,m-1}. */
   function produzione(fCap = 1, fDom = 1, fGiac = 1) {
     const P = D().produzione, nI = P.prodotti.length, nT = P.mesi.length, nS = nT - 1;
     const ix = (i, t) => i * nT + t, is = (i, t) => nI * nT + i * nS + t, nv = nI * nT + nI * nS;

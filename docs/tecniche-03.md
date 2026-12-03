@@ -59,7 +59,7 @@ La regola generale è nella tecnica [4.8 Rapporti e percentuali](tecniche-08.md)
 
     Un'azienda deve produrre $d=100$ chilogrammi di mangime miscelando $r=3$ materie prime, i cui costi al chilogrammo sono $c_1 = 0{,}80$, $c_2 = 0{,}50$ e $c_3 = 0{,}30$ euro.
 
-    Il mangime deve contenere almeno $q_1 = 8$ chilogrammi di proteine, e un chilogrammo di ciascuna materia prima ne contiene, rispettivamente, $p_{11} = 0{,}12$, $p_{12} = 0{,}08$ e $p_{13} = 0{,}03$ chilogrammi. Inoltre, la prima materia prima deve essere almeno il $20\%$ della miscela.
+    Il mangime deve contenere almeno $q_1 = 8$ chilogrammi di proteine, e un chilogrammo di ciascuna materia prima ne contiene, rispettivamente, $p_{1,1} = 0{,}12$, $p_{1,2} = 0{,}08$ e $p_{1,3} = 0{,}03$ chilogrammi. Inoltre, la prima materia prima deve essere almeno il $20\%$ della miscela.
 
     Il modello LP per questa istanza è il seguente:
 
