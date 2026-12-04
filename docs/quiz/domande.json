@@ -7068,7 +7068,7 @@
      "Il prodotto 3 costa meno nel mese 1",
      "Una parte della sua domanda va persa"
     ],
-    "spiegazione": "Il bilancio $x_{3,1} - s_{3,1} = d_{3,1} - r_{30}$, cioè $95 - 55 = 40 - 0$, lascia 55 unità a scorta: il mese 1 usa solo 340 delle sue 400 ore, e le ore libere servono al mese 3, a cui ne mancano 170."
+    "spiegazione": "Il bilancio $x_{3,1} - s_{3,1} = d_{3,1} - s_{3,0}$, cioè $95 - 55 = 40 - 0$, lascia 55 unità a scorta: il mese 1 usa solo 340 delle sue 400 ore, e le ore libere servono al mese 3, a cui ne mancano 170."
    },
    "en": {
     "testo": "Minimum-cost production-inventory LP (products $i$, months $t$; $x_{it}$ = units produced, $s_{it}$ = inventory at the end of month $t \\le m-1$, $d_{it}$ = demand, $c_{it}$ and $h_{it}$ = unit production and holding costs, $a_i$ = machine hours per unit, $b_t$ = hours available): balances $x_{it} + s_{i,t-1} - s_{it} = d_{it}$, capacities $\\sum_ia_ix_{it} \\le b_t$. Case study: 3 products, 3 months; $(c_i, h_i, a_i, r_{i0}, r_{i3})$ = $(10, 1, 1, 20, 10)$, $(15, \\frac{6}{5}, \\frac{3}{2}, 20, 0)$, $(20, \\frac{6}{5}, 2, 0, 20)$; hours $b_t$ = 400, 400, 400; demand peaking in month 3. In the optimal plan product 3 is produced in $95$ units in month 1, although its demand is $40$. Why?",
@@ -7078,7 +7078,7 @@
      "Product 3 is cheaper in month 1",
      "Part of its demand is lost"
     ],
-    "spiegazione": "The balance $x_{3,1} - s_{3,1} = d_{3,1} - r_{30}$, that is $95 - 55 = 40 - 0$, leaves 55 units in stock: month 1 uses only 340 of its 400 hours, and the free hours serve month 3, which is 170 hours short."
+    "spiegazione": "The balance $x_{3,1} - s_{3,1} = d_{3,1} - s_{3,0}$, that is $95 - 55 = 40 - 0$, leaves 55 units in stock: month 1 uses only 340 of its 400 hours, and the free hours serve month 3, which is 170 hours short."
    }
   },
   {

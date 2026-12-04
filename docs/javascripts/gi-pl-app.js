@@ -846,8 +846,8 @@
     formula(R, v, st) {
       const o = st.col("a", "o");
       const sim = `\\min ~~ \\theta & & \\\\
-        ${SA()} \\quad \\theta\\, x_{i${o}} - \\sum_{j=1}^{n} \\lambda_j\\, x_{ij} &\\ge 0, & ${PER("i", "m")}, \\\\
-        \\sum_{j=1}^{n} \\lambda_j\\, y_{rj} &\\ge y_{r${o}}, & ${PER("r", "p")}, \\\\
+        ${SA()} \\quad \\theta\\, x_{i,${o}} - \\sum_{j=1}^{n} \\lambda_j\\, x_{ij} &\\ge 0, & ${PER("i", "m")}, \\\\
+        \\sum_{j=1}^{n} \\lambda_j\\, y_{rj} &\\ge y_{r,${o}}, & ${PER("r", "p")}, \\\\
         ${vrs ? `\\sum_{j=1}^{n} \\lambda_j &= 1, & \\\\` : ""}
         \\theta &\\gtreqless 0, & \\\\
         \\lambda_j &\\ge 0, & ${PER("j", "n")}.`;
